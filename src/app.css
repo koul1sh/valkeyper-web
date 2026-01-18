@@ -1,45 +1,48 @@
-/* ValKeyper Design System */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* ValKeyper Design System - Matrix Terminal Theme */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
-  /* Colors */
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #12121a;
-  --bg-tertiary: #1a1a25;
-  --bg-card: rgba(26, 26, 40, 0.6);
-  
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  
-  --accent-cyan: #22d3ee;
-  --accent-purple: #a855f7;
-  --accent-pink: #ec4899;
-  --accent-blue: #3b82f6;
-  
-  --gradient-primary: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-  --gradient-secondary: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
-  --gradient-glow: linear-gradient(135deg, rgba(34, 211, 238, 0.3), rgba(168, 85, 247, 0.3));
-  
-  /* Glass */
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-blur: 20px;
-  
+  /* Matrix Terminal Colors */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #111111;
+  --bg-card: rgba(0, 20, 0, 0.4);
+
+  --text-primary: #00ff41;
+  --text-secondary: #00cc33;
+  --text-muted: #006622;
+  --text-dim: #004411;
+
+  /* Accent Colors */
+  --accent-green: #00ff41;
+  --accent-green-dim: #00cc33;
+  --accent-amber: #ffa500;
+  --accent-amber-dim: #cc8400;
+  --accent-red: #ff3333;
+
+  /* Glow Effects */
+  --glow-green: 0 0 10px rgba(0, 255, 65, 0.5), 0 0 20px rgba(0, 255, 65, 0.3), 0 0 40px rgba(0, 255, 65, 0.1);
+  --glow-amber: 0 0 10px rgba(255, 165, 0, 0.5), 0 0 20px rgba(255, 165, 0, 0.3);
+  --glow-text: 0 0 8px rgba(0, 255, 65, 0.8);
+
+  /* Terminal Borders */
+  --border-terminal: 1px solid #00ff41;
+  --border-dim: 1px solid #004411;
+
   /* Spacing */
   --section-padding: 6rem 2rem;
   --container-max: 1200px;
-  
+
   /* Transitions */
   --transition-fast: 0.15s ease;
   --transition-normal: 0.3s ease;
   --transition-slow: 0.5s ease;
-  
-  /* Border radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+
+  /* Border radius - minimal for terminal look */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
 }
 
 * {
@@ -53,7 +56,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
   background: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
@@ -62,34 +65,63 @@ body {
   overflow-x: hidden;
 }
 
+/* Scanline Overlay - applied to body */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.1) 2px,
+      rgba(0, 0, 0, 0.1) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Space Mono', 'IBM Plex Mono', monospace;
   font-weight: 700;
   line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-shadow: var(--glow-text);
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  letter-spacing: 0.08em;
 }
 
 h3 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  letter-spacing: 0.05em;
 }
 
 p {
-  font-size: 1.125rem;
+  font-size: 1rem;
   color: var(--text-secondary);
+  font-family: 'IBM Plex Mono', monospace;
 }
 
-code, pre {
-  font-family: 'JetBrains Mono', monospace;
+code,
+pre {
+  font-family: 'IBM Plex Mono', monospace;
 }
 
 /* Container */
@@ -99,6 +131,57 @@ code, pre {
   padding: 0 2rem;
 }
 
+/* Terminal Window */
+.terminal-window {
+  background: var(--bg-secondary);
+  border: var(--border-terminal);
+  box-shadow: var(--glow-green);
+  position: relative;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-tertiary);
+  border-bottom: var(--border-dim);
+}
+
+.terminal-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-buttons span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+.terminal-buttons span:nth-child(1) {
+  color: #ff3333;
+  background: rgba(255, 51, 51, 0.3);
+}
+
+.terminal-buttons span:nth-child(2) {
+  color: #ffa500;
+  background: rgba(255, 165, 0, 0.3);
+}
+
+.terminal-buttons span:nth-child(3) {
+  color: #00ff41;
+  background: rgba(0, 255, 65, 0.3);
+}
+
+.terminal-title {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -106,9 +189,11 @@ code, pre {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.875rem 1.75rem;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  border-radius: var(--radius-md);
+  font-family: 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   border: none;
   cursor: pointer;
   transition: all var(--transition-normal);
@@ -116,49 +201,46 @@ code, pre {
 }
 
 .btn-primary {
-  background: var(--gradient-primary);
-  color: var(--bg-primary);
-  box-shadow: 0 0 30px rgba(34, 211, 238, 0.3);
+  background: transparent;
+  color: var(--accent-green);
+  border: 2px solid var(--accent-green);
+  box-shadow: var(--glow-green);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 50px rgba(34, 211, 238, 0.5);
+  background: var(--accent-green);
+  color: var(--bg-primary);
+  text-shadow: none;
 }
 
 .btn-secondary {
-  background: var(--glass-bg);
-  color: var(--text-primary);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(var(--glass-blur));
+  background: transparent;
+  color: var(--accent-amber);
+  border: 2px solid var(--accent-amber);
+  box-shadow: var(--glow-amber);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--accent-amber);
+  color: var(--bg-primary);
 }
 
-/* Glass Card */
+/* Glass Card - Terminal Style */
 .glass-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(var(--glass-blur));
+  background: var(--bg-card);
+  border: var(--border-terminal);
+  border-radius: var(--radius-md);
   transition: all var(--transition-normal);
 }
 
 .glass-card:hover {
-  border-color: rgba(255, 255, 255, 0.15);
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--glow-green);
 }
 
-/* Gradient Text */
+/* Gradient Text - Matrix Green */
 .gradient-text {
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--accent-green);
+  text-shadow: var(--glow-text);
 }
 
 /* Section Title */
@@ -169,6 +251,12 @@ code, pre {
 
 .section-title h2 {
   margin-bottom: 1rem;
+  text-shadow: var(--glow-text);
+}
+
+.section-title h2::before {
+  content: '> ';
+  color: var(--text-muted);
 }
 
 .section-title p {
@@ -179,60 +267,203 @@ code, pre {
 /* Code Block */
 .code-block {
   background: var(--bg-tertiary);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
+  border: var(--border-dim);
+  border-radius: var(--radius-sm);
   padding: 1.5rem;
   overflow-x: auto;
   position: relative;
 }
 
+/* CRT Screen Effect */
+.code-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+      transparent 0%,
+      rgba(0, 0, 0, 0.2) 80%,
+      rgba(0, 0, 0, 0.4) 100%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
 .code-block pre {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   line-height: 1.7;
+  position: relative;
+  z-index: 1;
 }
 
 .code-block .comment {
-  color: var(--text-muted);
+  color: var(--text-dim);
 }
 
 .code-block .keyword {
-  color: var(--accent-purple);
+  color: var(--accent-green);
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
 }
 
 .code-block .string {
-  color: var(--accent-cyan);
+  color: var(--accent-amber);
 }
 
 .code-block .command {
-  color: var(--accent-pink);
+  color: var(--text-secondary);
 }
 
-/* Animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+/* Blinking Cursor */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.2em;
+  background: var(--accent-green);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  box-shadow: var(--glow-green);
 }
 
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Matrix Rain Effect Utility */
+.matrix-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glitch Effect */
+.glitch {
+  position: relative;
+}
+
+.glitch:hover {
+  animation: glitch 0.3s ease;
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    transform: translate(-2px, -2px);
+  }
+
+  60% {
+    transform: translate(2px, 2px);
+  }
+
+  80% {
+    transform: translate(2px, -2px);
+  }
+
+  100% {
+    transform: translate(0);
+  }
+}
+
+/* Flicker Animation */
+@keyframes flicker {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  93% {
+    opacity: 0.8;
+  }
+
+  94% {
+    opacity: 1;
+  }
+
+  95% {
+    opacity: 0.7;
+  }
+
+  96% {
+    opacity: 1;
+  }
+}
+
+/* Pulse Glow */
 @keyframes pulse-glow {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.8), 0 0 40px rgba(0, 255, 65, 0.4);
+  }
 }
 
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* Float Animation */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
-/* Utility Classes */
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .fade-in {
   animation: fadeIn 0.6s ease forwards;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Typewriter Effect */
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-green);
+  color: var(--bg-primary);
 }
 
 /* Scrollbar */
@@ -243,13 +474,63 @@ code, pre {
 
 ::-webkit-scrollbar-track {
   background: var(--bg-secondary);
+  border-left: 1px solid var(--text-dim);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-tertiary);
-  border-radius: 4px;
+  background: var(--text-dim);
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
+}
+
+/* Link Styles */
+a {
+  color: var(--accent-green);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+a:hover {
+  text-shadow: var(--glow-text);
+}
+
+/* Status Indicator */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: pulse-glow 2s ease-in-out infinite;
+  box-shadow: var(--glow-green);
+}
+
+/* ASCII Border */
+.ascii-border {
+  border: none;
+  position: relative;
+}
+
+.ascii-border::before {
+  content: '┌' attr(data-title) '─────────────────────────────────────────────┐';
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-bottom: -1px;
+}
+
+/* Grid Pattern Overlay */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
 }
